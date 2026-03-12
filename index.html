@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bucks2Bar</title>
+  <!-- Bootstrap 5 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-tabs .nav-link.active {
+      font-weight: 600;
+    }
+
+    .table thead th {
+      background-color: #212529;
+      color: #fff;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 1;
+    }
+
+    #chartWrapper {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .input-group-text {
+      min-width: 2.2rem;
+      justify-content: center;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark bg-dark mb-4">
+    <div class="container">
+      <span class="navbar-brand">&#128176; Bucks2Bar</span>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Tabs -->
+    <ul class="nav nav-tabs mb-4" id="mainTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button
+          class="nav-link active"
+          id="tab-data-btn"
+          data-bs-toggle="tab"
+          data-bs-target="#tab-data"
+          type="button"
+          role="tab"
+          aria-controls="tab-data"
+          aria-selected="true">
+          &#128203; Data
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button
+          class="nav-link"
+          id="tab-chart-btn"
+          data-bs-toggle="tab"
+          data-bs-target="#tab-chart"
+          type="button"
+          role="tab"
+          aria-controls="tab-chart"
+          aria-selected="false">
+          &#128200; Chart
+        </button>
+      </li>
+    </ul>
+
+    <!-- Tab content -->
+    <div class="tab-content">
+      <!-- DATA TAB -->
+      <div class="tab-pane fade show active" id="tab-data" role="tabpanel" aria-labelledby="tab-data-btn">
+        <div class="card shadow-sm">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <span class="fw-semibold">Monthly Income &amp; Expenses</span>
+            <button class="btn btn-sm btn-outline-secondary" id="btnClear">Clear All</button>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover mb-0">
+                <thead>
+                  <tr>
+                    <th class="text-center" style="width:10%">Month</th>
+                    <th class="text-center" style="width:45%">Income (&pound;)</th>
+                    <th class="text-center" style="width:45%">Expenses (&pound;)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Jan -->
+                  <tr>
+                    <td class="text-center fw-semibold align-middle">Jan</td>
+                    <td>
+                      <div class="input-group">
+                        <span class="input-group-text">&pound;</span>
+                        <input type="number" class="form-control income-input" id="income-jan" min="0" step="0.01" placeholder="0.00" value="100" />
+                      </div>
+                    </td>
+                    <td>
+                      <div class="input-group">
+                        <span class="input-group-text">&pound;</span>
+                        <input type="number" class="form-control expense-input" id="expense-jan" min="0" step="0.01" placeholder="0.00" value="50" />
+                      </div>
+                    </td>
+                  </tr>
+                  <!-- Feb -->
+                  <tr>
+                    <td class="text-center fw-semibold align-middle">Feb</td>
+                    <td>
+                      <div class="input-group">
+                        <span class="input-group-text">&pound;</span>
+                        <input type="number" class="form-control income-input" id="income-feb" min="0" step="0.01" placeholder="0.00" value="200" />
+                      </div>
+                    </td>
+                    <td>
+                      <div class="input-group">
+                        <span class="input-group-text">&pound;</span>
+                        <input type="number" class="form-control expense-input" id="expense-feb" min="0" step="0.01" placeholder="0.00" value="100" />
+                      </div>
+                    </td>
+                  </tr>
+                  <!-- Mar -->
+                  <tr>
+                    <td class="text-center fw-semibold align-middle">Mar</td>
+                    <td>
+                      <div class="input-group">
+                        <span class="input-group-text">&pound;</span>
+                        <input type="number" class="form-control income-input" id="income-mar" min="0" step="0.01" placeholder="0.00" value="300" />
+                      </div>
+                    </td>
+                    <td>
+                      <div class="input-group">
+                        <span class="input-group-text">&pound;</span>
+                        <input type="number" class="form-control expense-input" id="expense-mar" min="0" step="0.01" placeholder="0.00" value="150" />
+                      </div>
+                    </td>
+                  </tr>
+                  <!-- Apr -->
+                  <tr>
+                    <td class="text-center fw-semibold align-middle">Apr</td>
+                    <td>
+                      <div class="input-group">
+                        <span class="input-group-text">&pound;</span>
+                        <input type="number" class="form-control income-input" id="income-apr" min="0" step="0.01" placeholder="0.00" value="400" />
+                      </div>
+                    </td>
+                    <td>
+                      <div class="input-group">
+                        <span class="input-group-text">&pound;</span>
+                        <input type="number" class="form-control expense-input" id="expense-apr" min="0" step="0.01" placeholder="0.00" value="200" />
+                      </div>
+                    </td>
+                  </tr>
+                  <!-- May -->
+                  <tr>
+                    <td class="text-center fw-semibold align-middle">May</td>
+                    <td>
+                      <div class="input-group">
+                        <span class="input-group-text">&pound;</span>
+                        <input type="number" class="form-control income-input" id="income-may" min="0" step="0.01" placeholder="0.00" value="500" />
+                      </div>
+                    </td>
+                    <td>
+                      <div class="input-group">
+                        <span class="input-group-text">&pound;</span>
+                        <input type="number" class="form-control expense-input" id="expense-may" min="0" step="0.01" placeholder="0.00" value="250" />
+                      </div>
+                    </td>
+                  </tr>
+                  <!-- Jun -->
+                  <tr>
+                    <td class="text-center fw-semibold align-middle">Jun</td>
+                    <td>
+                      <div class="input-group">
+                        <span class="input-group-text">&pound;</span>
+                        <input type="number" class="form-control income-input" id="income-jun" min="0" step="0.01" placeholder="0.00" value="600" />
+                      </div>
+                    </td>
+                    <td>
+                      <div class="input-group">
+                        <span class="input-group-text">&pound;</span>
+                        <input type="number" class="form-control expense-input" id="expense-jun" min="0" step="0.01" placeholder="0.00" value="300" />
+                      </div>
+                    </td>
+                  </tr>
+                  <!-- Jul -->
+                  <tr>
+                    <td class="text-center fw-semibold align-middle">Jul</td>
+                    <td>
+                      <div class="input-group">
+                        <span class="input-group-text">&pound;</span>
+                        <input type="number" class="form-control income-input" id="income-jul" min="0" step="0.01" placeholder="0.00" value="700" />
+                      </div>
+                    </td>
+                    <td>
+                      <div class="input-group">
+                        <span class="input-group-text">&pound;</span>
+                        <input type="number" class="form-control expense-input" id="expense-jul" min="0" step="0.01" placeholder="0.00" value="350" />
+                      </div>
+                    </td>
+                  </tr>
+                  <!-- Aug -->
+                  <tr>
+                    <td class="text-center fw-semibold align-middle">Aug</td>
+                    <td>
+                      <div class="input-group">
+                        <span class="input-group-text">&pound;</span>
+                        <input type="number" class="form-control income-input" id="income-aug" min="0" step="0.01" placeholder="0.00" value="800" />
+                      </div>
+                    </td>
+                    <td>
+                      <div class="input-group">
+                        <span class="input-group-text">&pound;</span>
+                        <input type="number" class="form-control expense-input" id="expense-aug" min="0" step="0.01" placeholder="0.00" value="400" />
+                      </div>
+                    </td>
+                  </tr>
+                  <!-- Sep -->
+                  <tr>
+                    <td class="text-center fw-semibold align-middle">Sep</td>
+                    <td>
+                      <div class="input-group">
+                        <span class="input-group-text">&pound;</span>
+                        <input type="number" class="form-control income-input" id="income-sep" min="0" step="0.01" placeholder="0.00" value="900" />
+                      </div>
+                    </td>
+                    <td>
+                      <div class="input-group">
+                        <span class="input-group-text">&pound;</span>
+                        <input type="number" class="form-control expense-input" id="expense-sep" min="0" step="0.01" placeholder="0.00" value="450" />
+                      </div>
+                    </td>
+                  </tr>
+                  <!-- Oct -->
+                  <tr>
+                    <td class="text-center fw-semibold align-middle">Oct</td>
+                    <td>
+                      <div class="input-group">
+                        <span class="input-group-text">&pound;</span>
+                        <input type="number" class="form-control income-input" id="income-oct" min="0" step="0.01" placeholder="0.00" value="1000" />
+                      </div>
+                    </td>
+                    <td>
+                      <div class="input-group">
+                        <span class="input-group-text">&pound;</span>
+                        <input type="number" class="form-control expense-input" id="expense-oct" min="0" step="0.01" placeholder="0.00" value="500" />
+                      </div>
+                    </td>
+                  </tr>
+                  <!-- Nov -->
+                  <tr>
+                    <td class="text-center fw-semibold align-middle">Nov</td>
+                    <td>
+                      <div class="input-group">
+                        <span class="input-group-text">&pound;</span>
+                        <input type="number" class="form-control income-input" id="income-nov" min="0" step="0.01" placeholder="0.00" value="1100" />
+                      </div>
+                    </td>
+                    <td>
+                      <div class="input-group">
+                        <span class="input-group-text">&pound;</span>
+                        <input type="number" class="form-control expense-input" id="expense-nov" min="0" step="0.01" placeholder="0.00" value="550" />
+                      </div>
+                    </td>
+                  </tr>
+                  <!-- Dec -->
+                  <tr>
+                    <td class="text-center fw-semibold align-middle">Dec</td>
+                    <td>
+                      <div class="input-group">
+                        <span class="input-group-text">&pound;</span>
+                        <input type="number" class="form-control income-input" id="income-dec" min="0" step="0.01" placeholder="0.00" value="1200" />
+                      </div>
+                    </td>
+                    <td>
+                      <div class="input-group">
+                        <span class="input-group-text">&pound;</span>
+                        <input type="number" class="form-control expense-input" id="expense-dec" min="0" step="0.01" placeholder="0.00" value="600" />
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHART TAB -->
+      <div class="tab-pane fade" id="tab-chart" role="tabpanel" aria-labelledby="tab-chart-btn">
+        <div class="card shadow-sm">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <span class="fw-semibold">Income vs Expenses — 2026</span>
+            <button class="btn btn-sm btn-outline-dark" id="btnDownloadPDF">
+              &#8681; Download PDF
+            </button>
+          </div>
+          <div class="card-body">
+            <div id="chartWrapper">
+              <canvas id="budgetChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS bundle (includes Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <!-- jsPDF -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <!-- App -->
+  <script src="script.js"></script>
+</body>
+
+</html>

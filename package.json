@@ -1,0 +1,23 @@
+{
+  "name": "bucks2bar",
+  "version": "1.0.0",
+  "description": "Static income & expense tracker with Bootstrap 5 and Chart.js",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "testMatch": [
+      "**/__tests__/**/*.test.js"
+    ],
+    "collectCoverageFrom": [
+      "script.js"
+    ]
+  }
+}
